@@ -169,3 +169,13 @@ main section + section { border-top: 1px solid var(--line); }
   main section.intro { padding-top: 32px; }
   .graphic { width: 100%; max-width: 300px; justify-self: center; }  /* at most 300px so labels stay at --small */
 }
+
+/* Text pages (privacy, support): one readable column. */
+.brand h1 a { color: inherit; text-decoration: none; }
+main.doc { max-width: 640px; margin: 0 auto; padding-top: 32px; }
+main.doc > * + * { margin-top: 16px; }
+main.doc h3 { font-size: inherit; font-weight: 600; margin-top: 32px; }
+main.doc h3 + p { margin-top: 4px; }
+main.doc p { color: var(--muted); }
+main.doc p strong { color: var(--text); font-weight: 600; }
+main.doc p a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
