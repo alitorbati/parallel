@@ -1,5 +1,5 @@
 // Draws the concept graphics with the app's line style: a 24-hour line of 48 half-hour
-// slots, solid for working hours, dashes for mornings/evenings, dots for night,
+// slots, solid for the day, dashes for mornings/evenings, dots for night,
 // and a dot for the handle. Everything uses currentColor, so it follows light/dark mode.
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -64,7 +64,7 @@ const TEAM = [0, 8, 17];
 // 1. Legend: what each pattern means.
 (function legend() {
   const svg = document.getElementById('g-legend');
-  const rows = [['work', 'Working hours'], ['shoulder', 'Mornings and evenings'], ['night', 'Night']];
+  const rows = [['work', 'Day'], ['shoulder', 'Mornings and evenings'], ['night', 'Night']];
   rows.forEach(([k, text], r) => {
     const y = 13 + r * 26;
     const g = el('g', { class: 'line' }, svg);

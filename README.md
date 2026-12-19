@@ -4,7 +4,7 @@ A small macOS menu bar app that shows the current time for you and the people yo
 
 **Website and download:** https://alitorbati.github.io/parallel
 
-- Each person gets a 24-hour line: solid for working hours (9am–6pm weekdays), dashes for mornings and evenings, dots for night.
+- Each person gets a 24-hour line: solid for the day (9am–6pm), dashes for mornings and evenings, dots for night.
 - Drag along any line to see that time for everyone; release to snap back to now.
 - Pick a layout: My now, My day, or All days.
 - Add people by searching for any city; the time zone is looked up automatically.
