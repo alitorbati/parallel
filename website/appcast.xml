@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Parallel</title>
+    <link>https://alitorbati.github.io/parallel/appcast.xml</link>
+    <item>
+      <title>Parallel 1.2.3</title>
+      <pubDate>Sat, 19 Dec 2026 20:27:34 GMT</pubDate>
+      <sparkle:version>1.2.3</sparkle:version>
+      <sparkle:shortVersionString>1.2.3</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<ul>
+  <li>Your people and layout now sync between your Macs through iCloud. There's nothing to set up: if you're signed into iCloud, they show up on each Mac. Turn it off any time with Sync with iCloud in the gear menu.</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/alitorbati/parallel/releases/download/v1.2.3/Parallel-1.2.3.dmg" type="application/octet-stream" sparkle:edSignature="HeX9ehNQ7I7cBPfuAaRh2ToyPDHq8eReYiXlR/FLN5hqWJ/M6RtFo2IvnD85YLbna5VFZd4MJOOo/7c3cpsdDA==" length="1666065"/>
+    </item>
+    <item>
+      <title>Parallel 1.2.2</title>
+      <pubDate>Sat, 19 Dec 2026 00:45:18 GMT</pubDate>
+      <sparkle:version>1.2.2</sparkle:version>
+      <sparkle:shortVersionString>1.2.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<ul>
+  <li>Open Parallel at login: Parallel asks once, and you can change it any time with Open at Login in the gear menu.</li>
+  <li>About Parallel in the gear menu shows your version and links to the website.</li>
+  <li>The gear menu is organized into People, Layout and Parallel sections.</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/alitorbati/parallel/releases/download/v1.2.2/Parallel-1.2.2.dmg" type="application/octet-stream" sparkle:edSignature="yo7Dy7u7ETgOYTw/aH/KJjNSriTy+BpMtQFLOAZNj+c6sCLZJpgup1f2GVgSoAhMX79XjIMZF8NcZbtK7QMSAQ==" length="1647301"/>
+    </item>
+    <item>
+      <title>Parallel 1.2.1</title>
+      <pubDate>Sat, 19 Dec 2026 00:25:01 GMT</pubDate>
+      <sparkle:version>1.2.1</sparkle:version>
+      <sparkle:shortVersionString>1.2.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<ul>
+  <li>A new app icon.</li>
+  <li>Parallel now updates itself. It checks about once a day and asks before installing; tick the box below to install future updates automatically.</li>
+  <li>Check for Updates… in the gear menu.</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/alitorbati/parallel/releases/download/v1.2.1/Parallel-1.2.1.dmg" type="application/octet-stream" sparkle:edSignature="Zc+62zQXpQy0+YLPw35teYTnIVxjcVltkX0Pxk4TSwBTqXWQ1bWfrbudiQ2vEaEFQYrJCsTQghFGcfdAZUX8Cg==" length="1617932"/>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,171 @@
+/* Three text sizes: --small for supporting text, --base for everything else,
+   --large only for the app name. Hierarchy otherwise comes from weight, color
+   and spacing. Monochrome, and light/dark always follows the system setting. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --line: #e3e3e6;
+  --field: #f3f3f5;
+  --shadow: rgba(0, 0, 0, 0.07);
+  --small: 14px;
+  --base: 16px;
+  --large: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161616;
+    --text: #f2f2f2;
+    --muted: #9a9aa0;
+    --line: #2e2e31;
+    --field: #232325;
+    --shadow: rgba(0, 0, 0, 0.35);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font: var(--base)/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  margin: 0 auto;
+  max-width: 760px;
+  padding: 0 24px;
+}
+
+h1, h2, p, figure { margin: 0; }
+h1, h2 { font-size: inherit; font-weight: 600; }
+code, button { font: inherit; color: inherit; }
+code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-variant-ligatures: none; }
+
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.muted { color: var(--muted); }
+.muted a { color: var(--text); }
+.small { font-size: var(--small); }
+
+/* App name, centered at the top */
+.brand { padding: 56px 0 8px; text-align: center; }
+.brand h1 { font-size: var(--large); line-height: 1.2; letter-spacing: -0.01em; }
+
+/* Footer */
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+}
+footer.bar { border-top: 1px solid var(--line); margin-top: 48px; }
+.name { font-weight: 600; }
+
+/* Sections: text on the left, figure on the right, top-aligned (the intro is
+   centered). minmax(0, …) lets the text column shrink below wide content. */
+main section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 56px;
+  align-items: start;
+  padding: 72px 0;
+}
+main section.intro { align-items: center; padding-top: 48px; }
+main section + section { border-top: 1px solid var(--line); }
+
+.text > * + * { margin-top: 16px; }
+
+/* Product screenshots */
+.shot { justify-self: center; }
+.shot img {
+  display: block;
+  width: 280px;
+  height: auto;
+  filter: drop-shadow(0 2px 8px var(--shadow)) drop-shadow(0 0 0.5px var(--shadow));
+}
+
+/* Concept graphics, drawn by graphics.js in the text color */
+.graphic svg { display: block; width: 100%; height: auto; overflow: visible; }
+.graphic .line line { stroke: currentColor; stroke-width: 2; }
+.graphic .line .solid { stroke-linecap: round; }
+.graphic .line circle, .graphic .handle { fill: currentColor; }
+.graphic text { fill: var(--muted); font-size: var(--small); }
+
+/* Drag graphic: drag horizontally; vertical swipes still scroll the page on touch screens */
+.draggable { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.draggable.dragging { cursor: grabbing; }
+
+/* Layout options under the layouts graphic; a small dot marks the active one */
+.modes { margin-top: 24px; display: grid; gap: 4px; justify-items: start; }
+.modes button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--small);
+  cursor: pointer;
+}
+.modes button::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+}
+.modes button:hover { color: var(--text); }
+.modes button[aria-checked="true"] { color: var(--text); }
+.modes button[aria-checked="true"]::before { opacity: 1; }
+
+/* Download button (primary) and links */
+.text > .actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.text > .specs { margin-top: 12px; }
+.button {
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 9px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+}
+.button:hover { text-decoration: none; opacity: 0.85; }
+
+/* For technical folks: GitHub link and Homebrew command, grouped, full width under the intro */
+.get { grid-column: 1 / -1; }
+.text > .install { margin-top: 8px; }
+.tech { display: flex; justify-content: space-between; gap: 16px; }
+.install {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 10px;
+  background: var(--field);
+}
+.install code { flex: 1; min-width: 0; white-space: nowrap; overflow-x: auto; font-size: var(--small); }
+.install button {
+  flex: none;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 7px;
+  padding: 2px 12px;
+  font-size: var(--small);
+  cursor: pointer;
+}
+.install button:hover { border-color: var(--muted); }
+
+/* Narrow screens: one column, text first, figure below */
+@media (max-width: 720px) {
+  .brand { padding-top: 40px; }
+  main section { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 48px 0; }
+  main section.intro { padding-top: 32px; }
+  .graphic { width: 100%; max-width: 300px; justify-self: center; }  /* at most 300px so labels stay at --small */
+}

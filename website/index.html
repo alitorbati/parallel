@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parallel: the intuitive way to find time</title>
+  <meta name="description" content="Parallel is a macOS menu bar app that shows the local time for you and the people you care about. Drag a handle and watch everyone's time move together.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Parallel">
+  <meta property="og:description" content="The intuitive way to find time.">
+  <meta property="og:image" content="https://alitorbati.github.io/parallel/images/panel-light.png">
+  <meta property="og:url" content="https://alitorbati.github.io/parallel/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="brand">
+    <h1>Parallel</h1>
+  </header>
+
+  <main>
+    <!-- Intro: product shot on the right -->
+    <section class="intro">
+      <div class="text">
+        <h2>The intuitive way to find time.</h2>
+        <p class="muted">Parallel shows the local time for you and the people you care about. Drag a handle and watch everyone's time move together.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/alitorbati/parallel/releases/latest/download/Parallel.dmg">Download for Mac</a>
+        </div>
+        <p class="muted small specs">Free on macOS.</p>
+      </div>
+      <figure class="shot">
+        <picture>
+          <source srcset="images/panel-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="images/panel-light.png" width="280" height="285" alt="The Parallel panel: a row each for Me, Maya in New York, Tom in London, Priya in Bengaluru and Kenji in Tokyo, each with a time and a 24-hour line.">
+        </picture>
+      </figure>
+      <div class="text get">
+        <p class="tech small"><span class="muted">Or install with Homebrew</span><a href="https://github.com/alitorbati/parallel/releases">Release notes</a></p>
+        <div class="install">
+          <code id="cmd">brew install --cask alitorbati/tap/parallel</code>
+          <button type="button" id="copy" aria-label="Copy install command">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="text">
+        <h2>See the day.</h2>
+        <p class="muted">The sections of a day are represented visually, so you can quickly assess availability.</p>
+      </div>
+      <figure class="graphic" aria-hidden="true">
+        <svg id="g-legend" viewBox="0 0 300 75"></svg>
+      </figure>
+    </section>
+
+    <section>
+      <div class="text">
+        <h2>Drag to plan.</h2>
+        <p class="muted">Drag the dot on any line and every clock moves with it. Release to snap back to now.</p>
+      </div>
+      <figure class="graphic" aria-hidden="true">
+        <svg id="g-drag" class="draggable" viewBox="0 0 300 86"></svg>
+      </figure>
+    </section>
+
+    <section>
+      <div class="text">
+        <h2>Pick a perspective.</h2>
+        <p class="muted">Center everyone on now, line everyone up with your day, or give each person their own midnight-to-midnight.</p>
+      </div>
+      <figure class="graphic">
+        <svg id="g-layouts" viewBox="0 0 300 86" aria-hidden="true"></svg>
+        <div class="modes" role="radiogroup" aria-label="Layout">
+          <button type="button" role="radio" data-mode="centered">My now</button>
+          <button type="button" role="radio" data-mode="myDay">My day</button>
+          <button type="button" role="radio" data-mode="allDays">All days</button>
+        </div>
+      </figure>
+    </section>
+
+    <section>
+      <div class="text">
+        <h2>Add anyone, anywhere.</h2>
+        <p class="muted">Type a name and search any city in the world. Parallel finds the time zone and shows a preview before you add it.</p>
+      </div>
+      <figure class="shot">
+        <picture>
+          <source srcset="images/add-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="images/add-light.png" width="280" height="313" loading="lazy" alt="Adding Sam in Lisbon below Maya and Kenji, with a preview of the new row below the name and city fields.">
+        </picture>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="bar small">
+    <span class="name">Parallel</span>
+    <span class="muted">
+      <a href="https://github.com/alitorbati/parallel/releases">Releases</a> ·
+      <a href="https://github.com/alitorbati/parallel/issues">Feedback</a>
+    </span>
+  </footer>
+
+  <script src="graphics.js"></script>
+  <script>
+    document.getElementById('copy').addEventListener('click', async (e) => {
+      await navigator.clipboard.writeText(document.getElementById('cmd').textContent);
+      e.target.textContent = 'Copied';
+      setTimeout(() => { e.target.textContent = 'Copy'; }, 1500);
+    });
+  </script>
+</body>
+</html>
