@@ -4,6 +4,19 @@
     <title>Parallel</title>
     <link>https://alitorbati.github.io/parallel/appcast.xml</link>
     <item>
+      <title>Parallel 1.2.5</title>
+      <pubDate>Sun, 20 Dec 2026 23:41:22 GMT</pubDate>
+      <sparkle:version>1.2.5</sparkle:version>
+      <sparkle:shortVersionString>1.2.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<ul>
+  <li>Add someone with the + button at the bottom right. Quit Parallel is now the last item in the settings menu (⌘Q).</li>
+  <li>Removing someone asks you to confirm: choose Edit, click the red minus, then Delete.</li>
+  <li>iCloud sync is always on, so your people stay the same on every Mac and iPhone signed into your Apple ID.</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/alitorbati/parallel/releases/download/v1.2.5/Parallel-1.2.5.dmg" type="application/octet-stream" sparkle:edSignature="5MKMPOguo0n18QgAHt01AUS5MLGlgr5YG5TMt9Shm1ThMbWb9ZvPPREo80uX50xAuKLqLz4SUjMssLzzWyiKCw==" length="1678069"/>
+    </item>
+    <item>
       <title>Parallel 1.2.4</title>
       <pubDate>Sat, 19 Dec 2026 21:45:13 GMT</pubDate>
       <sparkle:version>1.2.4</sparkle:version>
