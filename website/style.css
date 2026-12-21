@@ -75,7 +75,7 @@ main section {
   align-items: start;
   padding: 72px 0;
 }
-main section.intro { align-items: center; padding-top: 48px; }
+main section.intro { align-items: center; padding-top: 48px; gap: 40px; }
 main section + section { border-top: 1px solid var(--line); }
 
 .text > * + * { margin-top: 16px; }
@@ -95,10 +95,6 @@ main section + section { border-top: 1px solid var(--line); }
 .graphic .line .solid { stroke-linecap: round; }
 .graphic .line circle, .graphic .handle { fill: currentColor; }
 .graphic text { fill: var(--muted); font-size: var(--small); }
-
-/* Drag graphic: drag horizontally; vertical swipes still scroll the page on touch screens */
-.draggable { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.draggable.dragging { cursor: grabbing; }
 
 /* Layout options under the layouts graphic; a small dot marks the active one */
 .modes { margin-top: 24px; display: grid; gap: 4px; justify-items: start; }
@@ -125,18 +121,69 @@ main section + section { border-top: 1px solid var(--line); }
 .modes button[aria-checked="true"] { color: var(--text); }
 .modes button[aria-checked="true"]::before { opacity: 1; }
 
-/* Download button (primary) and links */
-.text > .actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
-.text > .specs { margin-top: 12px; }
+/* Add anyone: a name and a city being typed, and the preview row under them */
+.typing { display: grid; gap: 8px; }
+.typing .field {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--field);
+  font-size: var(--small);
+}
+.typing .field .icon { width: 15px; height: 15px; margin-right: 8px; color: var(--muted); }
+.typing .placeholder { color: var(--muted); }
+.typing .value:not(:empty) ~ .placeholder { display: none; }
+.typing .caret { width: 1.5px; height: 17px; margin: 0 1px; background: var(--text); opacity: 0; }
+.typing .field.active .caret { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+.typing svg#g-add { margin-top: 16px; transition: opacity 0.25s; }
+.typing svg#g-add.hidden { opacity: 0; }
+
+/* The little things: a heading, then a grid of small features, each with a Lucide icon */
+main section.details { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.features { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; }
+.features h3 { margin: 12px 0 4px; font-size: inherit; font-weight: 600; }
+.features p { font-size: var(--small); }
+.icon { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Download buttons, each with a note under it */
+.text > .actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: start; gap: 12px; }
+.cta p { margin-top: 12px; }
 .button {
   display: inline-block;
-  padding: 8px 20px;
+  padding: 8px 16px;
   border-radius: 9px;
   background: var(--text);
   color: var(--bg);
   font-weight: 600;
 }
 .button:hover { text-decoration: none; opacity: 0.85; }
+.button[aria-disabled="true"] { background: var(--field); color: var(--muted); cursor: default; }
+.button[aria-disabled="true"]:hover { opacity: 1; }
+
+/* "Try it" next to a heading, for the graphics you can play with */
+.badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--small);
+  font-weight: 400;
+  vertical-align: 1px;
+}
+
+/* Graphics you can drag: horizontally; vertical swipes still scroll the page on touch screens */
+.draggable { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.draggable.dragging { cursor: grabbing; }
+/* In each graphic, what the demo is about is in the text color and the rest is muted. */
+.graphic .hi { color: var(--text); fill: var(--text); }
+.graphic .lo { color: var(--muted); fill: var(--muted); }
+.graphic svg text { white-space: pre; }
+
 
 /* For technical folks: GitHub link and Homebrew command, grouped, full width under the intro */
 .get { grid-column: 1 / -1; }
@@ -168,6 +215,8 @@ main section + section { border-top: 1px solid var(--line); }
   main section { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 48px 0; }
   main section.intro { padding-top: 32px; }
   .graphic { width: 100%; max-width: 300px; justify-self: center; }  /* at most 300px so labels stay at --small */
+  main section.details { gap: 32px; }
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
 }
 
 /* Text pages (privacy, support): one readable column. */
