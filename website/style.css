@@ -65,6 +65,11 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 footer.bar { border-top: 1px solid var(--line); margin-top: 48px; }
 .name { font-weight: 600; }
+/* The same footer links on every page; the current page is plain, muted text. */
+.bar nav a { color: var(--text); }
+.bar nav [aria-current="page"] { color: var(--muted); }
+.bar nav .ext { display: inline-block; width: 12px; height: 12px; margin-left: 3px; vertical-align: -1px; stroke-width: 2; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Sections: text on the left, figure on the right, top-aligned (the intro is
    centered). minmax(0, …) lets the text column shrink below wide content. */
@@ -219,9 +224,9 @@ main section.details { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
 }
 
-/* Text pages (privacy, support): one readable column. */
+/* Text pages (privacy, support): the full page width, like the home page. */
 .brand h1 a { color: inherit; text-decoration: none; }
-main.doc { max-width: 640px; margin: 0 auto; padding-top: 32px; }
+main.doc { padding-top: 32px; }   /* full width, edge to edge with the footer line */
 main.doc > * + * { margin-top: 16px; }
 main.doc h3 { font-size: inherit; font-weight: 600; margin-top: 32px; }
 main.doc h3 + p { margin-top: 4px; }
