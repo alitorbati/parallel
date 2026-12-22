@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Parallel: the intuitive way to find time</title>
-  <meta name="description" content="Parallel is a macOS menu bar app that shows the local time for you and the people you care about. Drag a handle to see everyone's time move together.">
+  <meta name="description" content="Parallel, for Mac and iPhone, shows the local time for you and the people you care about. Drag a handle to see everyone's time move together.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
@@ -14,6 +14,9 @@
   <meta property="og:url" content="https://alitorbati.github.io/parallel/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <!-- On an iPhone, the iPhone download comes first (style.css: .ios). Here, before the page
+       draws, so the buttons never swap places in view. -->
+  <script>if (/iPhone|iPod/.test(navigator.userAgent)) document.documentElement.classList.add('ios');</script>
 </head>
 <body>
   <header class="brand">
@@ -29,11 +32,11 @@
         <div class="actions">
           <div class="cta">
             <a class="button" href="https://github.com/alitorbati/parallel/releases/latest/download/Parallel.dmg">Download for Mac</a>
-            <p class="muted small">Free.</p>
+            <p class="muted small">Free</p>
           </div>
-          <div class="cta">
-            <span class="button" role="link" aria-disabled="true">Download for iPhone</span>
-            <p class="muted small">Coming soon.</p>
+          <div class="cta iphone">
+            <a class="button" href="https://apps.apple.com/app/parallel-intuitive-time/id6849661731">Download for iPhone</a>
+            <p class="muted small">$3.99</p>
           </div>
         </div>
       </div>

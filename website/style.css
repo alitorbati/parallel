@@ -165,8 +165,8 @@ main section.details { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   font-weight: 600;
 }
 .button:hover { text-decoration: none; opacity: 0.85; }
-.button[aria-disabled="true"] { background: var(--field); color: var(--muted); cursor: default; }
-.button[aria-disabled="true"]:hover { opacity: 1; }
+/* On an iPhone (the class is set in index.html's head), its download comes first. */
+.ios .cta.iphone { order: -1; }
 
 /* "Try it" next to a heading, for the graphics you can play with */
 .badge {
