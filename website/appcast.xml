@@ -4,6 +4,21 @@
     <title>Parallel</title>
     <link>https://alitorbati.github.io/parallel/appcast.xml</link>
     <item>
+      <title>Parallel 1.2.7</title>
+      <pubDate>Wed, 23 Dec 2026 16:08:45 GMT</pubDate>
+      <sparkle:version>1.2.7</sparkle:version>
+      <sparkle:shortVersionString>1.2.7</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<ul>
+  <li>Click + to add a person or a group.</li>
+  <li>Groups are renamed and deleted in Edit mode (in the settings menu): choose a group's tab to change its name, or delete it from the bottom of its list.</li>
+  <li>New menu bar icon, matching the app icon.</li>
+  <li>Install Updates Automatically can now be turned on or off in the settings menu.</li>
+  <li>A new About Parallel window.</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/alitorbati/parallel/releases/download/v1.2.7/Parallel-1.2.7.dmg" type="application/octet-stream" sparkle:edSignature="cdpS5ed5nTfgJpynggNxH6kUI83RLfOMZqL5cxES9ZbaAxritnV3u89D+UBqn39sDEmMs4ncy6HCiKhtfeKCDA==" length="1933116"/>
+    </item>
+    <item>
       <title>Parallel 1.2.6</title>
       <pubDate>Wed, 23 Dec 2026 00:22:42 GMT</pubDate>
       <sparkle:version>1.2.6</sparkle:version>
