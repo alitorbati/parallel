@@ -165,7 +165,10 @@ main section.details { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   font-weight: 600;
 }
 .button:hover { text-decoration: none; opacity: 0.85; }
-/* On an iPhone (the class is set in index.html's head), its download comes first. */
+/* The first download is the primary button, the second a secondary one. On an iPhone (the
+   class is set in index.html's head), the iPhone download comes first instead. */
+.cta.iphone .button, .ios .cta.mac .button { background: var(--field); color: var(--text); }
+.ios .cta.iphone .button { background: var(--text); color: var(--bg); }
 .ios .cta.iphone { order: -1; }
 
 /* "Try it" next to a heading, for the graphics you can play with */
