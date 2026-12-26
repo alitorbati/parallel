@@ -4,6 +4,17 @@
     <title>Parallel</title>
     <link>https://alitorbati.github.io/parallel/appcast.xml</link>
     <item>
+      <title>Parallel 1.2.8</title>
+      <pubDate>Sat, 26 Dec 2026 18:40:41 GMT</pubDate>
+      <sparkle:version>1.2.8</sparkle:version>
+      <sparkle:shortVersionString>1.2.8</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<ul>
+  <li>Fixes renaming a group in Edit mode, which could keep the old name.</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/alitorbati/parallel/releases/download/v1.2.8/Parallel-1.2.8.dmg" type="application/octet-stream" sparkle:edSignature="gNpT5tcpLbjxS1Od3PQirESIxR/sn8mSB8W3tdBdajn6bxReIjAbn5zL0kPKm3vTqMsTSxHPn1aJtlbS1fghDg==" length="1932942"/>
+    </item>
+    <item>
       <title>Parallel 1.2.7</title>
       <pubDate>Wed, 23 Dec 2026 16:08:45 GMT</pubDate>
       <sparkle:version>1.2.7</sparkle:version>
